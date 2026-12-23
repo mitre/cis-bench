@@ -30,9 +30,9 @@ keywords = ["cis", "benchmark", "security", "compliance", "xccdf", "scap", "nist
 
 dependencies = [
     # Core scraping
-    "requests>=2.31.0",
+    "requests>=2.33.0",
     "beautifulsoup4>=4.12.2",
-    "urllib3>=2.0.6",
+    "urllib3>=2.8.0",
     # Data modeling
     "pydantic>=2.0.0",
     "sqlmodel>=0.0.16",
@@ -46,17 +46,17 @@ dependencies = [
     # SSL/TLS - Use system certificate stores
     "truststore>=0.8.0",
     # Configuration
-    "python-dotenv>=1.0.0",
+    "python-dotenv>=1.2.2",
     # Export formats
     "PyYAML>=6.0.0",
     "xsdata[cli,lxml]>=24.0.0",
-    "lxml>=5.0.0",
+    "lxml>=6.1.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     # Testing
-    "pytest>=7.4.0",
+    "pytest>=9.0.3",
     "pytest-mock>=3.12.0",
     "pytest-cov>=4.1.0",
     # Linting and formatting
@@ -73,7 +73,7 @@ dev = [
     "build>=1.0.0",
     "twine>=5.0.0",
     # Documentation
-    "mkdocs-material>=9.5.0",
+    "mkdocs-material>=9.7.7",
 ]
 
 [project.urls]
