@@ -34,7 +34,7 @@ dependencies = [
     "beautifulsoup4>=4.12.2",
     "urllib3>=2.8.0",
     # Data modeling
-    "pydantic>=2.0.0",
+    "pydantic>=2.4.0",
     "sqlmodel>=0.0.16",
     "alembic>=1.13.0",
     # CLI
