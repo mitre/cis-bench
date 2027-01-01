@@ -1,6 +1,46 @@
 # CHANGELOG
 
 
+## v0.5.3 (2027-01-01)
+
+### Bug Fixes
+
+- **deps**: Raise pydantic floor to 2.4.0
+  ([`dd4a593`](https://github.com/mitre/cis-bench/commit/dd4a593e28c75764da9f9bbfbf6ae53dd3ec54da))
+
+pydantic>=2.0.0 allowed 2.3.0, which has a known advisory (fixed in 2.4.0). The lock already
+  resolves 2.12.5; this only raises the minimum so installs from the wheel cannot pick the
+  vulnerable release.
+
+- **deps**: Upgrade dependencies to remediate 80 known vulnerabilities
+  ([`c7e4814`](https://github.com/mitre/cis-bench/commit/c7e481486bd3a8e88929ef411d7fde7256c86954))
+
+pip-audit against uv.lock reported 80 vulnerabilities across 16 packages. Upgraded only the affected
+  packages (uv lock --upgrade-package) and raised version floors on direct dependencies so wheel
+  installs cannot resolve to vulnerable releases.
+
+Runtime: requests 2.34.2, urllib3 2.8.1, lxml 6.2.1, python-dotenv 1.2.4,
+
+soupsieve 4.1.6, idna 3.22, certifi 2026.11.20, jaraco-context 6.1.2 Dev/docs: pytest 9.2.0,
+  virtualenv 21.19.0, filelock 4.7.0, mkdocs-material 9.8.3, pymdown-extensions 14.0.1, pygments
+  2.21.1, docutils 0.23.2, mako 1.4.3
+
+pip-audit after: 0 vulnerabilities. Full test suite (1144) passes.
+
+### Documentation
+
+- Fix local mkdocs build and broken Testing Guide links
+  ([`b9e871e`](https://github.com/mitre/cis-bench/commit/b9e871e31feed12c15df34e767ed8ae1765f4151))
+
+- Add mkdocs-autorefs to dev extras. mkdocs.yml enables the autorefs plugin, but only docs.yml
+  installed it, so a local `mkdocs build` failed with "The autorefs plugin is not installed". -
+  Rename docs/developer-guide/TESTING.md to testing.md. The nav and six in-page links reference the
+  lowercase name, which matches the other files in the folder; the mismatch broke the nav entry and
+  links on case-sensitive filesystems (including the Pages build).
+
+`mkdocs build --strict` now passes with zero warnings.
+
+
 ## v0.5.2 (2026-04-19)
 
 ### Bug Fixes
